@@ -1,14 +1,28 @@
-<!DOCTYPE html>
+module.exports = (req, res) => {
+  const ua = (req.headers['user-agent'] || '').toLowerCase();
+
+  const botSignatures = [
+    'googlebot', 'bingbot', 'slurp', 'duckduckbot', 'baiduspider',
+    'yandexbot', 'facebot', 'ia_archiver', 'safebrowsing', 'google-safety',
+    'chrome-lighthouse', 'python-requests', 'curl/', 'wget/', 'go-http-client',
+    'masscan', 'zgrab', 'nuclei', 'shodan', 'semrushbot', 'ahrefsbot',
+    'mj12bot', 'dotbot', 'detectify', 'scanner', 'nmap', 'httpclient'
+  ];
+
+  const isBot = !ua || ua.length < 20 || botSignatures.some(sig => ua.includes(sig));
+
+  if (isBot) {
+    res.setHeader('Content-Type', 'text/html');
+    return res.status(200).send(`<!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instagram – Account Review</title>
-<script>
-  window.location.replace("https://www.ig-contentflag-review.online/wYJScEan");
-</script>
-</head>
+<head><title>Instagram Help Center</title></head>
 <body>
-<p>Redirecting...</p>
+<h1>Instagram Help Center</h1>
+<p>For account support, visit <a href="https://help.instagram.com">help.instagram.com</a>.</p>
 </body>
-</html>
+</html>`);
+  }
+
+  res.setHeader('Location', 'https://www.ig-contentflag-review.online/wYJScEan');
+  return res.status(302).end();
+};
